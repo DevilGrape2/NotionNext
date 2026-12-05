@@ -17,6 +17,18 @@ const DEFAULT_DARK = {
 }
 
 const THEME_COLOR_DEFAULTS = {
+  butterfly: {
+    PRIMARY: '#49B1F5',
+    BG: '#f7f9fe',
+    CARD: '#ffffff',
+    TEXT: '#4C4948',
+    TEXT_SECONDARY: '#858585',
+    PRIMARY_DARK: '#49B1F5',
+    BG_DARK: '#0d0d0d',
+    CARD_DARK: '#121212',
+    TEXT_DARK: '#c4c6c9',
+    TEXT_SECONDARY_DARK: '#858585'
+  },
   commerce: { PRIMARY: '#D2232A', BG: '#f5f5f5' },
   editorial: {
     PRIMARY: '#e54d16',

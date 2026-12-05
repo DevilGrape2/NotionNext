@@ -1,0 +1,68 @@
+const CONFIG = {
+  // 首屏大图 Banner
+  BUTTERFLY_HOME_BANNER_ENABLE: true,
+  HEXO_HOME_BANNER_ENABLE: true,
+  HEXO_HOME_BANNER_GREETINGS: [
+    '欢迎来到我的博客 🦋',
+    '记录技术与生活点滴',
+    'Stay Hungry, Stay Foolish'
+  ],
+  HEXO_HOME_NAV_BUTTONS: false,
+  HEXO_HOME_NAV_BACKGROUND_IMG_FIXED: false,
+  HEXO_SHOW_START_READING: true,
+
+  // 顶部导航菜单
+  HEXO_MENU_INDEX: true,
+  HEXO_MENU_CATEGORY: true,
+  HEXO_MENU_TAG: true,
+  HEXO_MENU_ARCHIVE: true,
+  HEXO_MENU_SEARCH: true,
+  HEXO_MENU_RANDOM: true,
+
+  // 文章列表卡片（Butterfly 经典左右交错封面卡片）
+  HEXO_POST_LIST_COVER: true,
+  HEXO_POST_LIST_COVER_HOVER_ENLARGE: false,
+  HEXO_POST_LIST_COVER_DEFAULT: true,
+  HEXO_POST_LIST_SUMMARY: true,
+  HEXO_POST_LIST_PREVIEW: false,
+  HEXO_POST_LIST_IMG_CROSSOVER: true,
+
+  // 文章详情页组件
+  BUTTERFLY_AI_SUMMARY_ENABLE: true, // 开启 AI 文章摘要卡片展示
+  HEXO_ARTICLE_ADJACENT: true,
+  HEXO_ARTICLE_COPYRIGHT: true,
+  HEXO_ARTICLE_NOT_BY_AI: false,
+  HEXO_ARTICLE_RECOMMEND: true,
+  HEXO_ARTICLE_ROUTE_LOADING: true,
+
+  // 右侧边栏挂件（Butterfly Aside）
+  BUTTERFLY_FOLLOW_ME_ENABLE: true,
+  BUTTERFLY_FOLLOW_ME_TEXT: 'Follow Me',
+  BUTTERFLY_FOLLOW_ME_URL: '', // 留空时优先取 CONTACT_GITHUB，其次首页
+  HEXO_WIDGET_LATEST_POSTS: true,
+  HEXO_WIDGET_ANALYTICS: true, // 默认开启 Butterfly「网站资讯」统计卡
+  HEXO_WIDGET_TO_TOP: true,
+  HEXO_WIDGET_TO_COMMENT: true,
+  HEXO_WIDGET_DARK_MODE: true,
+  HEXO_WIDGET_TOC: true,
+
+  // 页脚背景是否复用头图封面（Butterfly 经典页脚）
+  BUTTERFLY_FOOTER_COVER: true,
+
+  // Butterfly 官方标志性配色方案 (jerryc127/hexo-theme-butterfly)
+  BUTTERFLY_COLOR_PRIMARY: '#49B1F5', // $bright-blue
+  BUTTERFLY_COLOR_TOC: '#00c4b6', // $strong-cyan
+  BUTTERFLY_COLOR_HOVER: '#FF7242', // $light-orange
+  BUTTERFLY_COLOR_BG: '#f7f9fe',
+  BUTTERFLY_COLOR_CARD: '#ffffff',
+  BUTTERFLY_COLOR_TITLE: '#1F2D3D',
+  BUTTERFLY_COLOR_TEXT: '#4C4948',
+  BUTTERFLY_COLOR_META: '#858585',
+  BUTTERFLY_COLOR_PRIMARY_DARK: '#49B1F5',
+  BUTTERFLY_COLOR_BG_DARK: '#0d0d0d',
+  BUTTERFLY_COLOR_CARD_DARK: '#121212',
+  BUTTERFLY_COLOR_TITLE_DARK: '#f0f2f5',
+  BUTTERFLY_COLOR_TEXT_DARK: '#c4c6c9',
+  BUTTERFLY_COLOR_META_DARK: '#858585'
+}
+export default CONFIG

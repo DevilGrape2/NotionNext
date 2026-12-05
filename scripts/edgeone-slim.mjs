@@ -117,7 +117,21 @@ fs.writeFileSync(
   'utf8'
 )
 
-// 6. Ensure .gitignore tracks package-lock.json and ignores .edgeone/
+// 6. Ensure blog.config.js defaults THEME to butterfly
+const blogConfigPath = path.join(root, 'blog.config.js')
+if (fs.existsSync(blogConfigPath)) {
+  const bc = fs.readFileSync(blogConfigPath, 'utf8')
+  const updatedBc = bc.replace(
+    /THEME:\s*process\.env\.NEXT_PUBLIC_THEME\s*\|\|\s*'[^']*'/,
+    "THEME: process.env.NEXT_PUBLIC_THEME || 'butterfly'"
+  )
+  if (updatedBc !== bc) {
+    fs.writeFileSync(blogConfigPath, updatedBc, 'utf8')
+    console.log('[edgeone-slim] Set default THEME to butterfly in blog.config.js')
+  }
+}
+
+// 7. Ensure .gitignore tracks package-lock.json and ignores .edgeone/
 const gitignorePath = path.join(root, '.gitignore')
 if (fs.existsSync(gitignorePath)) {
   let gi = fs.readFileSync(gitignorePath, 'utf8')

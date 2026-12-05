@@ -57,6 +57,7 @@ jobs:
           cp -a pages/api/ai-chat.ts /tmp/fork-keep/ai-chat.ts
           cp -a pages/api/notion-image /tmp/fork-keep/notion-image
           cp -a pages/api/v2 /tmp/fork-keep/v2
+          cp -a themes/butterfly /tmp/fork-keep/butterfly
           cp -a scripts/edgeone-slim.mjs /tmp/fork-keep/edgeone-slim.mjs
 
           # Merge upstream (3-way merge preserves our non-conflicting EdgeOne hooks; -X ours resolves overlapping hunks in favor of EdgeOne hooks)
@@ -76,16 +77,17 @@ jobs:
           # Take upstream's latest package.json so newly added upstream runtime dependencies are picked up
           git checkout upstream/main -- package.json || true
 
-          # Restore EdgeOne-native modules & workflows (.github unchanged so GITHUB_TOKEN can push)
-          rm -rf .github lib/edgeone pages/api/notion-image pages/api/v2
+          # Restore EdgeOne-native modules, butterfly theme & workflows (.github unchanged so GITHUB_TOKEN can push)
+          rm -rf .github lib/edgeone pages/api/notion-image pages/api/v2 themes/butterfly
           cp -a /tmp/fork-keep/.github .github
           cp -a /tmp/fork-keep/edgeone lib/edgeone
           cp -a /tmp/fork-keep/edgeone_blob_cache.js lib/cache/edgeone_blob_cache.js
           cp -a /tmp/fork-keep/aiSummary.js lib/plugins/aiSummary.js
-          mkdir -p pages/api scripts
+          mkdir -p pages/api scripts themes
           cp -a /tmp/fork-keep/ai-chat.ts pages/api/ai-chat.ts
           cp -a /tmp/fork-keep/notion-image pages/api/notion-image
           cp -a /tmp/fork-keep/v2 pages/api/v2
+          cp -a /tmp/fork-keep/butterfly themes/butterfly
           cp -a /tmp/fork-keep/edgeone-slim.mjs scripts/edgeone-slim.mjs
 
           # Apply EdgeOne slimming & SDK enforcement rules

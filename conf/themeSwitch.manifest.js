@@ -11,6 +11,31 @@
 
 /** @type {Record<string, { name?: string, summary?: string, cover?: string, coverWebp?: string, rootId?: string, tier?: 'free' | 'paid', settings?: Array<{ key: string, label: string, type: 'boolean' | 'text' | 'number' | 'select', defaultValue: string | number | boolean, options?: Array<{ label: string, value: string | number | boolean }> }>, palette?: Array<{ key: string, cssVar: string, label: string, defaultValue: string }> }>} */
 export const THEME_SWITCH_MANIFEST = {
+  butterfly: {
+    name: 'Butterfly',
+    summary: '复刻 Hexo Butterfly 🦋 经典设计：全屏打字机头图、毛玻璃导航、奇偶交错封面卡片、目录阅读百分比与天蓝青橙配色。',
+    cover: '',
+    coverWebp: '',
+    settings: [
+      { key: 'BUTTERFLY_HOME_BANNER_ENABLE', label: '首屏全屏大图 Banner', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_FOLLOW_ME_ENABLE', label: '作者卡 Follow Me 按钮', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_FOLLOW_ME_TEXT', label: 'Follow Me 按钮文字', type: 'text', defaultValue: 'Follow Me' },
+      { key: 'BUTTERFLY_AI_SUMMARY_ENABLE', label: '文章顶部 AI 自动摘要', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_FOOTER_COVER', label: '页脚复用头图背景', type: 'boolean', defaultValue: true }
+    ],
+    palette: [
+      { key: 'BUTTERFLY_COLOR_PRIMARY', cssVar: '--butterfly-primary-light', label: '主色 (Sky Blue)', defaultValue: '#49B1F5' },
+      { key: 'BUTTERFLY_COLOR_TOC', cssVar: '--butterfly-toc', label: '目录与分页色 (Cyan)', defaultValue: '#00c4b6' },
+      { key: 'BUTTERFLY_COLOR_HOVER', cssVar: '--butterfly-hover', label: '按钮悬停与置顶色 (Orange)', defaultValue: '#FF7242' },
+      { key: 'BUTTERFLY_COLOR_BG', cssVar: '--butterfly-bg-light', label: '页面背景', defaultValue: '#f7f9fe' },
+      { key: 'BUTTERFLY_COLOR_CARD', cssVar: '--butterfly-card-light', label: '卡片背景', defaultValue: '#ffffff' },
+      { key: 'BUTTERFLY_COLOR_TITLE', cssVar: '--butterfly-title-light', label: '标题文字', defaultValue: '#1F2D3D' },
+      { key: 'BUTTERFLY_COLOR_TEXT', cssVar: '--butterfly-text-light', label: '正文文字', defaultValue: '#4C4948' },
+      { key: 'BUTTERFLY_COLOR_PRIMARY_DARK', cssVar: '--butterfly-primary-dark', label: '深色模式：主色', defaultValue: '#49B1F5' },
+      { key: 'BUTTERFLY_COLOR_BG_DARK', cssVar: '--butterfly-bg-dark', label: '深色模式：页面背景', defaultValue: '#0d0d0d' },
+      { key: 'BUTTERFLY_COLOR_CARD_DARK', cssVar: '--butterfly-card-dark', label: '深色模式：卡片背景', defaultValue: '#121212' }
+    ]
+  },
   editorial: {
     name: 'Editorial',
     summary: '现代杂志刊物风：原生适配暖纸白浅色纸刊与碳黑电影深色双模，严整对称双栏刊头与三栏长文阅读。',
