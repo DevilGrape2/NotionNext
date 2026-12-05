@@ -1,4 +1,3 @@
-import LazyImage from '@/components/LazyImage'
 import SmartLink from '@/components/SmartLink'
 import { siteConfig } from '@/lib/config'
 import CONFIG from '../config'
@@ -34,12 +33,20 @@ const BlogPostCard = ({ index = 0, post, showSummary, siteInfo }) => {
       } overflow-hidden mb-5`}>
       {/* 封面图区域 (44%) */}
       {showPageCover && (
-        <div className='w-full md:w-[44%] h-52 md:h-full overflow-hidden flex-shrink-0'>
+        <div className='w-full md:w-[44%] h-52 md:h-full overflow-hidden flex-shrink-0 bg-gray-100 dark:bg-gray-800'>
           <SmartLink href={post?.href} className='block w-full h-full'>
-            <LazyImage
-              priority={index === 0}
-              alt={post?.title}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt={post?.title || 'cover'}
               src={coverUrl}
+              loading={index < 2 ? 'eager' : 'lazy'}
+              decoding='async'
+              referrerPolicy='no-referrer'
+              onError={e => {
+                if (siteInfo?.pageCover && e.currentTarget.src !== siteInfo.pageCover) {
+                  e.currentTarget.src = siteInfo.pageCover
+                }
+              }}
               className='w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110'
             />
           </SmartLink>
