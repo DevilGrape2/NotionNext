@@ -32,7 +32,8 @@ export const THEME_SWITCH_MANIFEST = {
       { key: 'BUTTERFLY_ARTICLE_COPYRIGHT', label: '文章底部版权声明', type: 'boolean', defaultValue: true },
       { key: 'BUTTERFLY_ARTICLE_RECOMMEND', label: '文章底部相关推荐', type: 'boolean', defaultValue: true },
       { key: 'BUTTERFLY_MENU_RANDOM', label: '顶部随机文章漫游按钮', type: 'boolean', defaultValue: true },
-      { key: 'BUTTERFLY_FOOTER_COVER', label: '页脚复用头图背景', type: 'boolean', defaultValue: true }
+      { key: 'BUTTERFLY_FOOTER_COVER', label: '页脚复用头图背景', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_FOOTER_CUSTOM_TEXT', label: '页脚自定义文案（如萌备/声明）', type: 'text', defaultValue: '' }
     ],
     palette: [
       { key: 'BUTTERFLY_COLOR_PRIMARY', cssVar: '--butterfly-primary-light', label: '主色 (Sky Blue)', defaultValue: '#49B1F5' },

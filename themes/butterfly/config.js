@@ -41,8 +41,9 @@ const CONFIG = {
   BUTTERFLY_WIDGET_DARK_MODE: true,
   BUTTERFLY_WIDGET_TOC: true,
 
-  // 页脚背景是否复用头图封面（Butterfly 经典页脚）
+  // 页脚背景是否复用头图封面（Butterfly 经典页脚）及页脚自定义附加文本
   BUTTERFLY_FOOTER_COVER: true,
+  BUTTERFLY_FOOTER_CUSTOM_TEXT: '',
 
   // Butterfly 官方标志性配色方案 (jerryc127/hexo-theme-butterfly)
   BUTTERFLY_COLOR_PRIMARY: '#49B1F5', // $bright-blue

@@ -24,18 +24,24 @@ export const BeiAnGongAn: React.FC<BeiAnGongAnProps> = ({
   iconPath = '/images/gongan.png',
   iconSize = 15
 }: BeiAnGongAnProps): JSX.Element | null => {
-  const BEI_AN_GONGAN = siteConfig('BEI_AN_GONGAN') as string | null | undefined
+  const BEI_AN_GONGAN = (siteConfig('BEI_AN_GONGAN') ||
+    siteConfig('BEI_AN_GONG_AN')) as string | null | undefined
 
-  // 更精确的正则匹配，匹配类似"京公网安备11010502030143号"中的数字部分
-  const codeMatch = BEI_AN_GONGAN && String(BEI_AN_GONGAN).match(/(\d+)号?$/)
+  // 兼容带空格或纯数字格式（如 "京公网安备 11010502030143 号"）
+  const codeMatch =
+    BEI_AN_GONGAN &&
+    (String(BEI_AN_GONGAN).match(/(\d{6,})/) ||
+      String(BEI_AN_GONGAN).match(/(\d+)\s*号?$/))
   const code = codeMatch?.[1] ?? null
 
-  // 如果code无效则不渲染
-  if (!BEI_AN_GONGAN || !code) {
+  // 如果未配置则不渲染；若有文案但暂无数字则降级跳转公安备案首页
+  if (!BEI_AN_GONGAN || !String(BEI_AN_GONGAN).trim()) {
     return null
   }
 
-  const href = `https://beian.mps.gov.cn/#/query/webSearch?code=${code}`
+  const href = code
+    ? `https://beian.mps.gov.cn/#/query/webSearch?code=${code}`
+    : 'https://beian.mps.gov.cn/'
 
   return (
     <div className={className}>
