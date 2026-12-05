@@ -18,11 +18,13 @@ import TagGroups from './TagGroups'
 const Header = props => {
   const searchDrawer = useRef()
   const lastScrollY = useRef(0)
-  const { tags, currentTag, categories, currentCategory } = props
+  const { tags, currentTag, categories, currentCategory, post } = props
   const { locale } = useGlobal()
   const router = useRouter()
+  const bannerEnable = siteConfig('BUTTERFLY_HOME_BANNER_ENABLE', true, CONFIG)
+  const hasHeroOnRoute = Boolean(post || (router.route === '/' && bannerEnable))
   const [isOpen, setIsOpen] = useState(false)
-  const [inHero, setInHero] = useState(true)
+  const [inHero, setInHero] = useState(hasHeroOnRoute)
   const [navVisible, setNavVisible] = useState(true)
 
   const showSearchButton = siteConfig('BUTTERFLY_MENU_SEARCH', true, CONFIG)
