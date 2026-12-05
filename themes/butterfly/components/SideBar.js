@@ -25,7 +25,7 @@ const SideBar = props => {
             className='justify-center items-center flex hover:rotate-45 py-6 hover:scale-105 dark:text-gray-100  transform duration-200 cursor-pointer'>
             {/* 头像 */}
             <LazyImage
-              src={siteInfo?.icon}
+              src={siteConfig('AVATAR') || siteInfo?.icon}
               className='rounded-full'
               width={80}
               height={80}

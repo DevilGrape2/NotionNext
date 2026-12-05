@@ -15,11 +15,8 @@ export function InfoCard(props) {
 
   const showFollowBtn = siteConfig('BUTTERFLY_FOLLOW_ME_ENABLE', true, CONFIG)
   const followText = siteConfig('BUTTERFLY_FOLLOW_ME_TEXT', 'Follow Me', CONFIG)
-  const followUrl =
-    siteConfig('BUTTERFLY_FOLLOW_ME_URL', '', CONFIG) ||
-    siteConfig('CONTACT_GITHUB') ||
-    siteConfig('LINK') ||
-    '/'
+  const followUrl = siteConfig('CONTACT_GITHUB') || siteConfig('LINK') || '/'
+  const avatarUrl = siteConfig('AVATAR') || siteInfo?.icon
 
   return (
     <Card className={className}>
@@ -27,7 +24,7 @@ export function InfoCard(props) {
         className='flex justify-center items-center pt-1 pb-3 cursor-pointer'
         onClick={() => router.push('/')}>
         <LazyImage
-          src={siteInfo?.icon}
+          src={avatarUrl}
           className='rounded-full bf-avatar-spin object-cover w-[110px] h-[110px]'
           width={110}
           height={110}

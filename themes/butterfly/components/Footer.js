@@ -14,8 +14,7 @@ const Footer = ({ title, siteInfo }) => {
       ? `${since} - ${currentYear}`
       : `${currentYear}`
 
-  const footerCoverUrl =
-    siteConfig('BUTTERFLY_HOME_BANNER_IMAGE', '', CONFIG) || siteInfo?.pageCover
+  const footerCoverUrl = siteConfig('HOME_BANNER_IMAGE') || siteInfo?.pageCover
   const useCoverFooter =
     siteConfig('BUTTERFLY_FOOTER_COVER', true, CONFIG) && Boolean(footerCoverUrl)
 

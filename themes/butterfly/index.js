@@ -232,7 +232,6 @@ const LayoutSlug = props => {
   const { post, lock, validPassword } = props
   const router = useRouter()
   const waiting404 = siteConfig('POST_WAITING_TIME_FOR_404') * 1000
-  const showAiSummary = siteConfig('BUTTERFLY_AI_SUMMARY_ENABLE', true, CONFIG)
 
   useEffect(() => {
     if (!post) {
@@ -258,8 +257,8 @@ const LayoutSlug = props => {
           <article
             id='article-wrapper'
             className='subpixel-antialiased overflow-y-hidden'>
-            {/* EdgeOne AI 自动摘要卡片 */}
-            {showAiSummary && post?.aiSummary && (
+            {/* AI 自动摘要卡片（由原项目全局 AI_SUMMARY_API 控制） */}
+            {post?.aiSummary && (
               <div className='mb-6'>
                 <AISummary aiSummary={post.aiSummary} />
               </div>

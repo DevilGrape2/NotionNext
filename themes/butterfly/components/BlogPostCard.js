@@ -8,8 +8,7 @@ import { BlogPostCardInfo } from './BlogPostCardInfo'
  * Butterfly 经典文章卡片 (recent-post-item: 44% 封面 + 56% 信息区，奇偶行左右交错)
  */
 const BlogPostCard = ({ index = 0, post, showSummary, siteInfo }) => {
-  const showPreview =
-    siteConfig('BUTTERFLY_POST_LIST_PREVIEW', false, CONFIG) && post.blockMap
+  const showPreview = Boolean(siteConfig('POST_LIST_PREVIEW')) && post.blockMap
 
   const coverUrl =
     post?.pageCoverThumbnail ||

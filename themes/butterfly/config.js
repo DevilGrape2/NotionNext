@@ -1,13 +1,10 @@
 const CONFIG = {
-  // 首屏大图 Banner
+  // 首屏大图 Banner（头图与打字机标语直接复用原项目全局 HOME_BANNER_IMAGE 与 GREETING_WORDS）
   BUTTERFLY_HOME_BANNER_ENABLE: true,
-  BUTTERFLY_HOME_BANNER_IMAGE: '', // 自定义头图/页脚封面 URL，留空默认取 Notion 数据库封面
-  BUTTERFLY_HOME_BANNER_GREETINGS:
-    '欢迎来到我的博客 🦋,记录技术与生活点滴,Stay Hungry, Stay Foolish',
   BUTTERFLY_HOME_NAV_BUTTONS: false,
   BUTTERFLY_HOME_NAV_BACKGROUND_IMG_FIXED: false,
 
-  // 顶部与抽屉导航菜单
+  // 顶部与抽屉默认菜单（开启全局 CUSTOM_MENU 时由 Notion Menu 行接管）
   BUTTERFLY_MENU_INDEX: true,
   BUTTERFLY_MENU_CATEGORY: true,
   BUTTERFLY_MENU_TAG: true,
@@ -15,40 +12,37 @@ const CONFIG = {
   BUTTERFLY_MENU_SEARCH: true,
   BUTTERFLY_MENU_RANDOM: true,
 
-  // 文章列表卡片（Butterfly 经典左右交错封面卡片）
+  // 文章列表卡片（正文预览直接复用原项目全局 POST_LIST_PREVIEW）
   BUTTERFLY_POST_LIST_COVER: true,
   BUTTERFLY_POST_LIST_COVER_DEFAULT: true,
   BUTTERFLY_POST_LIST_SUMMARY: true,
-  BUTTERFLY_POST_LIST_PREVIEW: false,
   BUTTERFLY_POST_LIST_IMG_CROSSOVER: true,
 
-  // 文章详情页组件
-  BUTTERFLY_AI_SUMMARY_ENABLE: true, // 开启 AI 文章摘要卡片展示
+  // 文章详情页组件（AI 摘要直接由原项目全局 AI_SUMMARY_API 控制）
   BUTTERFLY_ARTICLE_ADJACENT: true,
   BUTTERFLY_ARTICLE_COPYRIGHT: true,
   BUTTERFLY_ARTICLE_NOT_BY_AI: false,
   BUTTERFLY_ARTICLE_RECOMMEND: true,
   BUTTERFLY_ARTICLE_ROUTE_LOADING: true,
 
-  // 右侧边栏挂件与右下角工具栏（Butterfly Aside & #rightside）
+  // 右侧边栏挂件与右下角工具栏（Follow Me 跳转地址直接复用原项目全局 CONTACT_GITHUB / LINK）
   BUTTERFLY_FOLLOW_ME_ENABLE: true,
   BUTTERFLY_FOLLOW_ME_TEXT: 'Follow Me',
-  BUTTERFLY_FOLLOW_ME_URL: '', // 留空时优先取 CONTACT_GITHUB，其次首页
   BUTTERFLY_WIDGET_LATEST_POSTS: true,
-  BUTTERFLY_WIDGET_ANALYTICS: true, // 默认开启 Butterfly「网站资讯」统计卡
+  BUTTERFLY_WIDGET_ANALYTICS: true,
   BUTTERFLY_WIDGET_TO_TOP: true,
   BUTTERFLY_WIDGET_TO_COMMENT: true,
   BUTTERFLY_WIDGET_DARK_MODE: true,
   BUTTERFLY_WIDGET_TOC: true,
 
-  // 页脚背景是否复用头图封面（Butterfly 经典页脚）及页脚自定义附加文本
+  // 页脚背景是否复用头图封面（头图来源复用 HOME_BANNER_IMAGE）及页脚附加文案
   BUTTERFLY_FOOTER_COVER: true,
   BUTTERFLY_FOOTER_CUSTOM_TEXT: '',
 
-  // Butterfly 官方标志性配色方案 (jerryc127/hexo-theme-butterfly)
-  BUTTERFLY_COLOR_PRIMARY: '#49B1F5', // $bright-blue
-  BUTTERFLY_COLOR_TOC: '#00c4b6', // $strong-cyan
-  BUTTERFLY_COLOR_HOVER: '#FF7242', // $light-orange
+  // Butterfly 主题专属色板 (jerryc127/hexo-theme-butterfly)
+  BUTTERFLY_COLOR_PRIMARY: '#49B1F5',
+  BUTTERFLY_COLOR_TOC: '#00c4b6',
+  BUTTERFLY_COLOR_HOVER: '#FF7242',
   BUTTERFLY_COLOR_BG: '#f7f9fe',
   BUTTERFLY_COLOR_CARD: '#ffffff',
   BUTTERFLY_COLOR_TITLE: '#1F2D3D',

@@ -21,12 +21,8 @@ const Hero = props => {
     window.scrollTo({ top: y, behavior: 'smooth' })
   }
 
-  const { NOTION_CONFIG } = useGlobal()
-  const rawGreetings =
-    NOTION_CONFIG?.BUTTERFLY_HOME_BANNER_GREETINGS ??
-    NOTION_CONFIG?.GREETING_WORDS ??
-    siteConfig('BUTTERFLY_HOME_BANNER_GREETINGS', null, CONFIG) ??
-    siteConfig('GREETING_WORDS')
+  useGlobal()
+  const rawGreetings = siteConfig('GREETING_WORDS')
   const greetingList = Array.isArray(rawGreetings)
     ? rawGreetings.map(s => String(s).trim()).filter(Boolean)
     : rawGreetings
@@ -40,8 +36,7 @@ const Hero = props => {
     Number(siteConfig('GREETING_WORDS_TYPE_SPEED')) || 150
   const GREETING_WORDS_BACK_SPEED =
     Number(siteConfig('GREETING_WORDS_BACK_SPEED')) || 80
-  const bannerCover =
-    siteConfig('BUTTERFLY_HOME_BANNER_IMAGE', '', CONFIG) || siteInfo?.pageCover
+  const bannerCover = siteConfig('HOME_BANNER_IMAGE') || siteInfo?.pageCover
 
   useEffect(() => {
     let disposed = false
