@@ -4,17 +4,21 @@ import { useCallback, useEffect, useState } from 'react'
 import CONFIG from '../config'
 
 /**
- * Butterfly 右下角 #rightside 悬浮方形按钮组
- * 支持：深浅色切换、单双栏切换（隐藏侧栏）、移动端目录、直达评论、实时滚动百分比回到顶部
+ * Butterfly 右下角 #rightside 悬浮工具组（1:1 复刻 #rightside-config-hide + #rightside-config-show）
+ * 折叠区（点击设置齿轮展开）：日间/夜间模式、单栏/双栏切换、随机文章漫游
+ * 常驻区：设置齿轮、移动端目录、直达评论、实时滚动百分比/回到顶部
  */
 export default function RightFloatArea({
   post,
+  allNavPages,
   hideAside,
   onToggleAside,
-  onOpenMobileToc
+  onOpenMobileToc,
+  showRandomButton
 }) {
   const { toggleDarkMode } = useGlobal()
   const [visible, setVisible] = useState(false)
+  const [configOpen, setConfigOpen] = useState(false)
   const [percent, setPercent] = useState(0)
   const [hoverTop, setHoverTop] = useState(false)
 
@@ -29,7 +33,7 @@ export default function RightFloatArea({
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight)
     const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)))
     setPercent(pct)
-    setVisible(scrollTop > 80)
+    setVisible(scrollTop > 40)
   }, [])
 
   useEffect(() => {
@@ -48,6 +52,13 @@ export default function RightFloatArea({
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const goRandomPost = () => {
+    const candidates = (allNavPages || []).filter(p => !p?.type || p.type === 'Post')
+    if (!candidates.length) return
+    const pick = candidates[Math.floor(Math.random() * candidates.length)]
+    if (pick?.href) window.location.href = pick.href
+  }
+
   return (
     <div
       id='rightside'
@@ -56,66 +67,97 @@ export default function RightFloatArea({
           ? 'opacity-90 translate-x-0'
           : 'opacity-0 translate-x-10 pointer-events-none'
       }`}>
-      {/* 深浅色切换 */}
-      {showDarkMode && (
+      {/* #rightside-config-hide：可折叠扩展快捷键区 */}
+      <div
+        id='rightside-config-hide'
+        className={`flex flex-col items-center overflow-hidden transition-all duration-300 ${
+          configOpen
+            ? 'max-h-48 opacity-100 translate-y-0'
+            : 'max-h-0 opacity-0 translate-y-2 pointer-events-none'
+        }`}>
+        {showDarkMode && (
+          <button
+            id='darkmode'
+            type='button'
+            title='日间和夜间模式切换'
+            onClick={toggleDarkMode}
+            className='bf-rightside-btn'>
+            <i className='fas fa-adjust' />
+          </button>
+        )}
+
+        {onToggleAside && (
+          <button
+            id='hide-aside-btn'
+            type='button'
+            title={hideAside ? '恢复双栏侧边栏' : '单栏和双栏切换'}
+            onClick={onToggleAside}
+            className='bf-rightside-btn hidden lg:flex'>
+            <i className='fas fa-arrows-alt-h' />
+          </button>
+        )}
+
+        {showRandomButton && allNavPages?.length > 0 && (
+          <button
+            type='button'
+            title='随机文章漫游'
+            onClick={goRandomPost}
+            className='bf-rightside-btn'>
+            <i className='fas fa-random' />
+          </button>
+        )}
+      </div>
+
+      {/* #rightside-config-show：常驻主快捷键区 */}
+      <div id='rightside-config-show' className='flex flex-col items-center'>
         <button
+          id='rightside-config'
           type='button'
-          title='浅色和深色模式转换'
-          onClick={toggleDarkMode}
+          title='设置'
+          onClick={() => setConfigOpen(v => !v)}
           className='bf-rightside-btn'>
-          <i className='fas fa-adjust' />
+          <i className='fas fa-cog fa-spin' />
         </button>
-      )}
 
-      {/* 单栏和双栏切换（桌面端显示） */}
-      {onToggleAside && (
-        <button
-          type='button'
-          title={hideAside ? '恢复双栏侧边栏' : '单栏沉浸阅读'}
-          onClick={onToggleAside}
-          className='bf-rightside-btn hidden lg:flex'>
-          <i className='fas fa-arrows-alt-h' />
-        </button>
-      )}
+        {showToc && post?.toc?.length > 0 && onOpenMobileToc && (
+          <button
+            id='mobile-toc-button'
+            type='button'
+            title='阅读目录'
+            onClick={onOpenMobileToc}
+            className='bf-rightside-btn lg:hidden'>
+            <i className='fas fa-list-ul' />
+          </button>
+        )}
 
-      {/* 移动端文章目录按钮 */}
-      {showToc && post?.toc?.length > 0 && onOpenMobileToc && (
-        <button
-          type='button'
-          title='阅读目录'
-          onClick={onOpenMobileToc}
-          className='bf-rightside-btn lg:hidden'>
-          <i className='fas fa-list-ul' />
-        </button>
-      )}
+        {showToComment && post && (
+          <button
+            id='to_comment'
+            type='button'
+            title='直达评论'
+            onClick={scrollToComment}
+            className='bf-rightside-btn'>
+            <i className='fas fa-comments' />
+          </button>
+        )}
 
-      {/* 直达评论 */}
-      {showToComment && post && (
-        <button
-          type='button'
-          title='直达评论'
-          onClick={scrollToComment}
-          className='bf-rightside-btn'>
-          <i className='fas fa-comments' />
-        </button>
-      )}
-
-      {/* 回到顶部（默认显示百分比，悬停切换向上箭头） */}
-      {showToTop && (
-        <button
-          type='button'
-          title='回到顶部'
-          onMouseEnter={() => setHoverTop(true)}
-          onMouseLeave={() => setHoverTop(false)}
-          onClick={scrollToTop}
-          className='bf-rightside-btn text-xs font-semibold'>
-          {hoverTop || percent >= 99 ? (
-            <i className='fas fa-arrow-up text-sm' />
-          ) : (
-            <span>{percent}</span>
-          )}
-        </button>
-      )}
+        {showToTop && (
+          <button
+            id='go-up'
+            type='button'
+            title='回到顶部'
+            onMouseEnter={() => setHoverTop(true)}
+            onMouseLeave={() => setHoverTop(false)}
+            onClick={scrollToTop}
+            className='bf-rightside-btn text-xs font-semibold'>
+            {hoverTop || percent >= 99 ? (
+              <i className='fas fa-arrow-up text-sm' />
+            ) : (
+              <span className='scroll-percent'>{percent}</span>
+            )}
+          </button>
+        )}
+      </div>
     </div>
   )
 }

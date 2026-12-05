@@ -78,17 +78,29 @@ const Style = () => {
         color: #ffffff;
       }
 
-      /* 滚动条样式 */
+      /* 滚动条样式（深色模式低调暗灰，避免刺眼高亮） */
       ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
+        width: 6px;
+        height: 6px;
       }
       ::-webkit-scrollbar-thumb {
+        background: rgba(73, 177, 245, 0.55);
+        border-radius: 6px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
         background: ${primary};
-        border-radius: 8px;
       }
       ::-webkit-scrollbar-track {
         background-color: transparent;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .dark ::-webkit-scrollbar-track {
+        background-color: ${bgDark};
       }
 
       /* Butterfly 经典卡片阴影与圆角 */
@@ -188,7 +200,7 @@ const Style = () => {
         animation: bfAnnounShake 1.2s ease-in-out infinite;
       }
 
-      /* 右下角 #rightside 方形悬浮按钮 */
+      /* 右下角 #rightside 方形悬浮按钮（深色模式对齐原版低调深灰方块） */
       #theme-butterfly .bf-rightside-btn {
         width: 35px;
         height: 35px;
@@ -200,11 +212,21 @@ const Style = () => {
         justify-content: center;
         font-size: 15px;
         margin-bottom: 6px;
-        box-shadow: 0 2px 6px rgba(73, 177, 245, 0.35);
-        transition: background-color 0.3s ease, transform 0.25s ease;
+        box-shadow: 0 2px 6px rgba(7, 17, 27, 0.18);
+        transition: background-color 0.25s ease, color 0.25s ease,
+          transform 0.25s ease, opacity 0.25s ease;
       }
-      #theme-butterfly .bf-rightside-btn:hover {
+      .dark #theme-butterfly .bf-rightside-btn {
+        background-color: #222222;
+        color: #c4c6c9;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      }
+      #theme-butterfly .bf-rightside-btn:hover,
+      .dark #theme-butterfly .bf-rightside-btn:hover {
         background-color: var(--butterfly-hover);
+        color: #ffffff;
+        border-color: transparent;
       }
 
       /* Notion 正文 Butterfly 风格增强（引用块、链接、行内代码） */
