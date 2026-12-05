@@ -1,37 +1,94 @@
-name: Upstream Sync
+name: Upstream Auto Sync (EdgeOne)
 
 permissions:
   contents: write
 
 on:
+  schedule:
+    # 每天北京时间凌晨 04:23 自动检查并同步官方上游新功能
+    - cron: '23 20 * * *'
   workflow_dispatch:
 
 jobs:
-  sync_latest_from_upstream:
-    name: Sync latest commits from upstream repo
+  sync_upstream:
+    name: Sync upstream NotionNext & apply EdgeOne slim patch
     runs-on: ubuntu-latest
-    if: ${{ github.event.repository.fork }}
 
     steps:
-      # Step 1: run a standard checkout action
-      - name: Checkout target repo
-        uses: actions/checkout@v7
-
-      # Step 2: run the sync action
-      - name: Sync upstream changes
-        id: sync
-        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
+      - name: Checkout fork repository
+        uses: actions/checkout@v4
         with:
-          upstream_sync_repo: notionnext-org/NotionNext
-          upstream_sync_branch: main
-          target_sync_branch: main
-          target_repo_token: ${{ secrets.GITHUB_TOKEN }} # automatically generated, no need to set
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-          # Set test_mode true to run tests instead of the true action!!
-          test_mode: false
-
-      - name: Sync check
-        if: failure()
+      - name: Check upstream updates
+        id: check
         run: |
-          echo "[Error] 由于上游仓库的 workflow 文件变更，导致 GitHub 自动暂停了本次自动更新，你需要手动 Sync Fork 一次。"
-          exit 1
+          git remote add upstream https://github.com/notionnext-org/NotionNext.git 2>/dev/null || \
+            git remote set-url upstream https://github.com/notionnext-org/NotionNext.git
+          git fetch upstream main
+          NEW_COUNT=$(git rev-list --count HEAD..upstream/main)
+          echo "Upstream new commits: $NEW_COUNT"
+          if [ "$NEW_COUNT" -gt 0 ]; then
+            echo "has_updates=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_updates=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.has_updates == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Merge upstream, slim for EdgeOne, verify & push
+        if: steps.check.outputs.has_updates == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Backup fork-specific files before merging
+          mkdir -p /tmp/fork-keep
+          cp -a .github /tmp/fork-keep/.github
+          cp -a pages/api/ai-chat.ts /tmp/fork-keep/ai-chat.ts
+          cp -a scripts/edgeone-slim.mjs /tmp/fork-keep/edgeone-slim.mjs
+
+          # Start merge (keep merge parent history so next run knows upstream is merged)
+          git merge upstream/main --no-commit --no-ff -X theirs || true
+
+          # Clear any modify/delete unmerged index entries safely
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            if git cat-file -e "upstream/main:$f" 2>/dev/null; then
+              git checkout --theirs -- "$f"
+              git add -- "$f"
+            else
+              git rm -f -- "$f"
+            fi
+          done < <(git diff --name-only --diff-filter=U)
+
+          # Always take upstream's latest base package.json & next.config.js before slimming
+          git checkout upstream/main -- package.json next.config.js .gitignore || true
+
+          # Restore fork-specific files & workflows (.github unchanged so GITHUB_TOKEN can push)
+          rm -rf .github
+          cp -a /tmp/fork-keep/.github .github
+          mkdir -p pages/api scripts
+          cp -a /tmp/fork-keep/ai-chat.ts pages/api/ai-chat.ts
+          cp -a /tmp/fork-keep/edgeone-slim.mjs scripts/edgeone-slim.mjs
+
+          # Apply EdgeOne slimming rules
+          node scripts/edgeone-slim.mjs
+
+          # Regenerate lockfile and run TypeScript check as safety gate
+          npm install --ignore-scripts
+          npm run type-check
+
+          # Stage everything while ensuring .github stays identical to HEAD
+          git add -A
+          git checkout HEAD -- .github
+
+          UPSTREAM_SHA=$(git rev-parse --short upstream/main)
+          git commit -m "chore(sync): auto-sync upstream NotionNext ($UPSTREAM_SHA) for EdgeOne"
+          git push origin main
