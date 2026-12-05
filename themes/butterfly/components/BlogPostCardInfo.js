@@ -49,7 +49,12 @@ export const BlogPostCardInfo = ({
           href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
           className='hover:text-[var(--bf-primary)] transition-colors flex items-center'>
           <i className='far fa-calendar-alt mr-1' />
-          <span>{post?.publishDay || post?.lastEditedDay}</span>
+          <span>
+            发表于{' '}
+            {post?.publishDate
+              ? formatDateFmt(post.publishDate, 'yyyy-MM-dd')
+              : post?.publishDay || post?.lastEditedDay}
+          </span>
         </SmartLink>
 
         {post?.category && (

@@ -28,7 +28,7 @@ const BlogPostCard = ({ index = 0, post, showSummary, siteInfo }) => {
     <div
       key={post.id}
       id='blog-post-card'
-      className={`bf-card group w-full md:h-[16.8em] flex flex-col ${
+      className={`bf-card group w-full md:h-[15.2rem] flex flex-col ${
         isReversed ? 'md:flex-row-reverse' : 'md:flex-row'
       } overflow-hidden mb-5`}>
       {/* 封面图区域 (44%) */}

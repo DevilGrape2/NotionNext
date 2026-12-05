@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import CONFIG from '../config'
 import { AnalyticsCard } from './AnalyticsCard'
 import Announcement from './Announcement'
+import { ArchiveCard } from './ArchiveCard'
 import Card from './Card'
 import Catalog from './Catalog'
 import CategoryGroup from './CategoryGroup'
@@ -48,8 +49,8 @@ export default function SideRight(props) {
       {/* 2. 公告栏卡片 */}
       <Announcement post={notice} />
 
-      {/* 3. Sticky 粘性跟随区（完全对齐 Butterfly .sticky_layout） */}
-      <div className='lg:sticky lg:top-5 space-y-5'>
+      {/* 3. Sticky 粘性跟随区（完全对齐 Butterfly .sticky_layout，lg:top-[76px] 避开顶栏） */}
+      <div className='lg:sticky lg:top-[76px] space-y-5'>
         {post && post.toc && post.toc.length > 0 && (
           <Card>
             <Catalog toc={post.toc} />
@@ -57,11 +58,15 @@ export default function SideRight(props) {
         )}
 
         {siteConfig('BUTTERFLY_WIDGET_LATEST_POSTS', true, CONFIG) &&
-          latestPosts?.length > 0 && (
+          (props?.allNavPages?.length > 0 || latestPosts?.length > 0) && (
             <Card>
               <LatestPostsGroup {...props} />
             </Card>
           )}
+
+        {siteConfig('BUTTERFLY_WIDGET_ARCHIVES', true, CONFIG) && (
+          <ArchiveCard {...props} />
+        )}
 
         {(showCategory || (!post && categories?.length > 0)) && (
           <Card>

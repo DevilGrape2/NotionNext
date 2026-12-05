@@ -105,7 +105,7 @@ const LayoutBase = props => {
               JSON.parse(siteConfig('LAYOUT_SIDEBAR_REVERSE') || 'false')
                 ? 'lg:flex-row-reverse'
                 : 'lg:flex-row'
-            } max-w-[1200px] w-full mx-auto flex flex-col lg:items-start justify-center gap-5 relative z-10`}>
+            } max-w-[1200px] w-full mx-auto flex flex-col lg:items-stretch justify-center gap-5 relative z-10`}>
             <div
               className={`${className || ''} w-full ${
                 isSingleColumn ? 'max-w-4xl mx-auto' : 'lg:w-[74%]'
