@@ -316,10 +316,34 @@ const nextConfig = {
           source: '/rss/feed.json',
           destination: '/api/rss?format=json'
         },
-        // 伪静态重写
+        // 伪静态重写与原 Hexo Butterfly 路由无缝兼容
         {
           source: '/:path*.html',
           destination: '/:path*'
+        },
+        {
+          source: '/archives/:path*',
+          destination: '/archive'
+        },
+        {
+          source: '/tags',
+          destination: '/tag'
+        },
+        {
+          source: '/categories',
+          destination: '/category'
+        },
+        {
+          source: '/m3u8',
+          destination: '/post/m3u8'
+        },
+        {
+          source: '/study',
+          destination: '/post/study'
+        },
+        {
+          source: '/hello-world',
+          destination: '/post/hello-world'
         }
       ]
     },
