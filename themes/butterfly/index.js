@@ -112,7 +112,7 @@ const LayoutBase = props => {
             } max-w-[1200px] w-full mx-auto flex flex-col lg:items-stretch justify-center gap-5 relative z-10`}>
             <div
               className={`${className || ''} w-full ${
-                isSingleColumn ? 'max-w-4xl mx-auto' : 'lg:w-[74%]'
+                isSingleColumn ? 'lg:w-full' : 'lg:w-[74%]'
               } min-w-0 transition-all duration-300`}>
               {showArticleSwitchPlaceholder ? (
                 <ArticleSwitchPlaceholder />
