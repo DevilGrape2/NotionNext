@@ -2,6 +2,23 @@ import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 
+function highlightText(text, query) {
+  if (!text || !query) return text
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const parts = String(text).split(new RegExp(`(${escaped})`, 'gi'))
+  return parts.map((part, idx) =>
+    part.toLowerCase() === query.toLowerCase() ? (
+      <mark
+        key={idx}
+        className='bg-[#49B1F5]/20 text-[#49B1F5] rounded px-0.5 font-medium'>
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  )
+}
+
 /**
  * Butterfly 本地即时搜索弹窗（无需 Algolia，直接检索全站文章标题、摘要与分类标签）
  */
@@ -132,12 +149,31 @@ export default function LocalSearchModal({ cRef, allNavPages }) {
                     className='block group'>
                     <div className='text-sm font-medium text-[var(--bf-title)] group-hover:text-[#49B1F5] transition-colors flex items-center gap-2'>
                       <span className='w-2 h-2 rounded-full border-2 border-[#49B1F5] flex-shrink-0' />
-                      <span className='line-clamp-1'>{post.title}</span>
+                      <span className='line-clamp-1'>
+                        {highlightText(post.title, keyword.trim())}
+                      </span>
                     </div>
                     {post.summary && (
                       <p className='text-xs text-[var(--bf-meta)] line-clamp-2 mt-1 pl-4'>
-                        {post.summary}
+                        {highlightText(post.summary, keyword.trim())}
                       </p>
+                    )}
+                    {(post.category || (Array.isArray(post.tags) && post.tags.length > 0)) && (
+                      <div className='flex flex-wrap items-center gap-1.5 mt-1 pl-4 text-[11px] text-[var(--bf-meta)]'>
+                        {post.category && (
+                          <span className='px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800'>
+                            {highlightText(post.category, keyword.trim())}
+                          </span>
+                        )}
+                        {Array.isArray(post.tags) &&
+                          post.tags.slice(0, 3).map(tag => (
+                            <span
+                              key={tag}
+                              className='px-1.5 py-0.5 rounded bg-[#49B1F5]/10 text-[#49B1F5]'>
+                              #{highlightText(tag, keyword.trim())}
+                            </span>
+                          ))}
+                      </div>
                     )}
                   </SmartLink>
                 </li>

@@ -33,6 +33,9 @@ function convertText(text, target) {
 export function applyChineseVariant(target) {
   if (typeof document === 'undefined') return
   const root = document.getElementById('theme-butterfly') || document.body
+  if (document.title) {
+    document.title = convertText(document.title, target)
+  }
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const tag = node.parentElement?.tagName
@@ -48,4 +51,14 @@ export function applyChineseVariant(target) {
       node.nodeValue = convertText(node.nodeValue, target)
     }
   }
+  root.querySelectorAll('[placeholder], [title], [alt]').forEach(el => {
+    const tag = el.tagName
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') return
+    ;['placeholder', 'title', 'alt'].forEach(attr => {
+      const val = el.getAttribute(attr)
+      if (val && val.trim()) {
+        el.setAttribute(attr, convertText(val, target))
+      }
+    })
+  })
 }

@@ -1,5 +1,6 @@
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
+import { useRouter } from 'next/router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import CONFIG from '../config'
 import { applyChineseVariant } from './zhConvert'
@@ -18,6 +19,7 @@ export default function RightFloatArea({
   showRandomButton
 }) {
   const { isDarkMode, toggleDarkMode } = useGlobal()
+  const router = useRouter()
   const [visible, setVisible] = useState(false)
   const [configOpen, setConfigOpen] = useState(false)
   const [percent, setPercent] = useState(0)
@@ -38,15 +40,21 @@ export default function RightFloatArea({
   }, [])
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('bf-zh-variant')
-      if (saved === 'tw') {
-        setIsTraditional(true)
-        applyChineseVariant('tw')
-      }
-    } catch {}
-    return () => clearTimeout(snackTimerRef.current)
-  }, [])
+    const syncChinese = () => {
+      try {
+        if (localStorage.getItem('bf-zh-variant') === 'tw') {
+          setIsTraditional(true)
+          setTimeout(() => applyChineseVariant('tw'), 80)
+        }
+      } catch {}
+    }
+    syncChinese()
+    router.events.on('routeChangeComplete', syncChinese)
+    return () => {
+      router.events.off('routeChangeComplete', syncChinese)
+      clearTimeout(snackTimerRef.current)
+    }
+  }, [router.events])
 
   const handleScroll = useCallback(() => {
     const doc = document.documentElement
@@ -101,7 +109,7 @@ export default function RightFloatArea({
     const candidates = (allNavPages || []).filter(p => !p?.type || p.type === 'Post')
     if (!candidates.length) return
     const pick = candidates[Math.floor(Math.random() * candidates.length)]
-    if (pick?.href) window.location.href = pick.href
+    if (pick?.href) router.push(pick.href)
   }
 
   return (

@@ -53,6 +53,24 @@ const LayoutBase = props => {
   const router = useRouter()
   const [hideAside, setHideAside] = useState(false)
 
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('bf-hide-aside') === '1') {
+        setHideAside(true)
+      }
+    } catch {}
+  }, [])
+
+  const toggleHideAside = () => {
+    setHideAside(prev => {
+      const next = !prev
+      try {
+        localStorage.setItem('bf-hide-aside', next ? '1' : '0')
+      } catch {}
+      return next
+    })
+  }
+
   const showRandomButton = siteConfig('BUTTERFLY_MENU_RANDOM', true, CONFIG)
   const bannerEnable = siteConfig('BUTTERFLY_HOME_BANNER_ENABLE', true, CONFIG)
   const isArticleSlugPage = router.pathname === '/[prefix]/[slug]'
@@ -147,7 +165,7 @@ const LayoutBase = props => {
         <RightFloatArea
           post={post}
           hideAside={hideAside}
-          onToggleAside={() => setHideAside(v => !v)}
+          onToggleAside={toggleHideAside}
           onOpenMobileToc={() => drawerRight?.current?.handleSwitchVisible()}
           showRandomButton={showRandomButton}
           {...props}
