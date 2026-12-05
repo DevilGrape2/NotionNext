@@ -10,8 +10,10 @@ module.exports = {
   // 可在 .env 中设置 NEXT_PUBLIC_BUSUANZI_SCRIPT_URL 覆盖：
   //   * 自包含脚本：https://events.vercount.one/js 或自托管 vercount 路径
   //   * JSONP 端点（仍想用原不蒜子）：//busuanzi.ibruce.info/busuanzi?jsonpCallback=BusuanziCallback
+  // 默认走本站内置 EdgeOne Blob 自托管统计（POST /api/v2/log），零第三方依赖；
+  // 也可设置 NEXT_PUBLIC_BUSUANZI_SCRIPT_URL 切换外部服务（如 https://events.vercount.one/js）
   ANALYTICS_BUSUANZI_SCRIPT_URL:
-    process.env.NEXT_PUBLIC_BUSUANZI_SCRIPT_URL || 'https://events.vercount.one/js',
+    process.env.NEXT_PUBLIC_BUSUANZI_SCRIPT_URL || '/js',
   ANALYTICS_BAIDU_ID: process.env.NEXT_PUBLIC_ANALYTICS_BAIDU_ID || '', // e.g 只需要填写百度统计的id，[baidu_id] -> https://hm.baidu.com/hm.js?[baidu_id]
   ANALYTICS_CNZZ_ID: process.env.NEXT_PUBLIC_ANALYTICS_CNZZ_ID || '', // 只需要填写站长统计的id, [cnzz_id] -> https://s9.cnzz.com/z_stat.php?id=[cnzz_id]&web_id=[cnzz_id]
   ANALYTICS_GOOGLE_ID: process.env.NEXT_PUBLIC_ANALYTICS_GOOGLE_ID || '', // 谷歌Analytics的id e.g: G-XXXXXXXXXX

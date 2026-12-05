@@ -1,15 +1,25 @@
 #!/usr/bin/env node
 /**
- * Idempotent post-merge slimming script for Tencent EdgeOne Makers cloud build.
- * Preserves all upstream runtime features & new themes while keeping build disk < 900 MB.
+ * Idempotent post-merge slimming & EdgeOne adaptation script for Tencent EdgeOne Makers.
+ * Preserves all upstream runtime features & EdgeOne native integrations while keeping build disk < 900 MB.
  */
 import fs from 'node:fs'
 import path from 'node:path'
 
 const root = process.cwd()
 
-// 1. Remove non-blog bloat directories & yarn.lock
-const removeTargets = ['docs', '.vitepress', '__tests__', 'functions', 'yarn.lock']
+// 1. Remove non-blog bloat & foreign cloud platform configs
+const removeTargets = [
+  'docs',
+  '.vitepress',
+  '__tests__',
+  'functions',
+  'cloudflare',
+  'lib/cache/vercel_cache.js',
+  'vercel.json',
+  'netlify.toml',
+  'yarn.lock'
+]
 for (const rel of removeTargets) {
   const full = path.join(root, rel)
   if (fs.existsSync(full)) {
@@ -18,7 +28,7 @@ for (const rel of removeTargets) {
   }
 }
 
-// 2. Slim package.json while keeping all upstream runtime dependencies
+// 2. Slim package.json while keeping all upstream runtime dependencies + EdgeOne SDKs
 const pkgPath = path.join(root, 'package.json')
 const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
 
@@ -26,6 +36,9 @@ delete pkg.packageManager
 pkg.engines = { node: '>=20' }
 
 pkg.dependencies = pkg.dependencies || {}
+if (!pkg.dependencies['@edgeone/pages-blob']) {
+  pkg.dependencies['@edgeone/pages-blob'] = '^0.0.21'
+}
 if (!pkg.dependencies.lodash) {
   pkg.dependencies.lodash = '^4.17.21'
 }
@@ -80,20 +93,31 @@ if (fs.existsSync(nextConfigPath)) {
     if (replaced !== content) {
       fs.writeFileSync(nextConfigPath, replaced, 'utf8')
       console.log('[edgeone-slim] Injected config.cache = false into next.config.js')
-    } else {
-      console.warn('[edgeone-slim] Warning: Could not match webpack signature in next.config.js')
     }
   }
 }
 
-// 4. Ensure .npmrc allows flexible Node versions & peer deps
+// 4. Ensure .env.example declares AI_GATEWAY_* for EdgeOne Makers auto-injection
+const envExamplePath = path.join(root, '.env.example')
+if (fs.existsSync(envExamplePath)) {
+  const envContent = fs.readFileSync(envExamplePath, 'utf8')
+  if (!envContent.includes('AI_GATEWAY_API_KEY=')) {
+    fs.writeFileSync(
+      envExamplePath,
+      `# EdgeOne Makers AI Gateway\nAI_GATEWAY_API_KEY=\nAI_GATEWAY_BASE_URL=\n\n${envContent}`,
+      'utf8'
+    )
+  }
+}
+
+// 5. Ensure .npmrc allows flexible Node versions & peer deps
 fs.writeFileSync(
   path.join(root, '.npmrc'),
   'engine-strict=false\nlegacy-peer-deps=true\n',
   'utf8'
 )
 
-// 5. Ensure .gitignore tracks package-lock.json and ignores .edgeone/
+// 6. Ensure .gitignore tracks package-lock.json and ignores .edgeone/
 const gitignorePath = path.join(root, '.gitignore')
 if (fs.existsSync(gitignorePath)) {
   let gi = fs.readFileSync(gitignorePath, 'utf8')

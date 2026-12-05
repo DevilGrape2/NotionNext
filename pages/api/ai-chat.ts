@@ -139,12 +139,17 @@ export default async function handler(
     return res.status(413).json({ error: 'Request is too large.' })
   }
 
-  const apiKey =
-    process.env.AI_CHAT_API_KEY || process.env.AI_GATEWAY_API_KEY || ''
+  const gatewayKey = process.env.AI_GATEWAY_API_KEY || ''
+  const gatewayUrl = process.env.AI_GATEWAY_BASE_URL || ''
+  const apiKey = process.env.AI_CHAT_API_KEY || gatewayKey
+  const usingGateway = Boolean(!process.env.AI_CHAT_API_KEY && gatewayKey && gatewayUrl)
   const baseUrl =
-    process.env.AI_CHAT_BASE_URL ||
-    process.env.AI_GATEWAY_BASE_URL ||
-    DEFAULT_BASE_URL
+    process.env.AI_CHAT_BASE_URL || gatewayUrl || DEFAULT_BASE_URL
+  const model =
+    process.env.AI_CHAT_MODEL ||
+    (usingGateway
+      ? process.env.AI_GATEWAY_MODEL || '@makers/deepseek-v4-flash'
+      : DEFAULT_MODEL)
 
   if (!apiKey) {
     return res
@@ -168,7 +173,7 @@ export default async function handler(
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        model: process.env.AI_CHAT_MODEL || DEFAULT_MODEL,
+        model,
         messages: toOpenAIMessages(messages),
         max_tokens: numberOrDefault(
           process.env.AI_CHAT_MAX_TOKENS,

@@ -3,10 +3,15 @@
  * 包含 AI 摘要生成、AI 聊天机器人等
  */
 module.exports = {
-  // AI 文章摘要生成（自建API方式）
-  AI_SUMMARY_API: process.env.AI_SUMMARY_API || '',
-  AI_SUMMARY_KEY: process.env.AI_SUMMARY_KEY || '',
-  AI_SUMMARY_CACHE_TIME: process.env.AI_SUMMARY_CACHE_TIME || 1800,
+  // AI 文章摘要生成（支持填 'edgeone' 直接走 EdgeOne AI Gateway / OpenAI 兼容接口并缓存在 EdgeOne Blob）
+  AI_SUMMARY_API:
+    process.env.AI_SUMMARY_API ||
+    (process.env.AI_GATEWAY_API_KEY || process.env.AI_SUMMARY_KEY
+      ? 'edgeone'
+      : ''),
+  AI_SUMMARY_KEY:
+    process.env.AI_SUMMARY_KEY || process.env.AI_GATEWAY_API_KEY || '',
+  AI_SUMMARY_CACHE_TIME: process.env.AI_SUMMARY_CACHE_TIME || 604800, // 默认缓存 7 天（配合 EdgeOne Blob 持久复用）
   AI_SUMMARY_WORD_LIMIT: process.env.AI_SUMMARY_WORD_LIMIT || 1000,
 
   // 天利 GPT AI 文章摘要 @see https://docs_s.tianli0.top/

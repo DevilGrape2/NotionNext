@@ -1,4 +1,5 @@
 import subscribeToMailchimpApi from '@/lib/plugins/mailchimp'
+import { getEdgeOneStore, hashBlobKey } from '@/lib/edgeone/blob'
 import BLOG from '@/blog.config'
 
 const acceptedResponse = {
@@ -34,6 +35,25 @@ export default async function handler(req, res) {
       return res.status(400).json({ status: 'error', message: 'Please enter valid subscription details' })
     }
     try {
+      // Prefer Mailchimp only when explicitly configured; otherwise persist directly in EdgeOne Blob
+      if (!BLOG.MAILCHIMP_LIST_ID || !BLOG.MAILCHIMP_API_KEY) {
+        const store = getEdgeOneStore('notionnext-subscribers')
+        if (store) {
+          const normalizedEmail = email.trim().toLowerCase()
+          const key = hashBlobKey('subscribers', normalizedEmail)
+          const existing = await store.get(key, { type: 'json' })
+          if (!existing) {
+            await store.setJSON(key, {
+              email: normalizedEmail,
+              firstName: firstName || '',
+              lastName: lastName || '',
+              subscribedAt: new Date().toISOString()
+            })
+          }
+          return res.status(200).json(acceptedResponse)
+        }
+      }
+
       const response = await subscribeToMailchimpApi({ email, first_name: firstName, last_name: lastName })
       const data = await response.json().catch(() => null)
       if (!response.ok) {

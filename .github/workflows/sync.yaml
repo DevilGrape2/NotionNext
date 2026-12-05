@@ -11,7 +11,7 @@ on:
 
 jobs:
   sync_upstream:
-    name: Sync upstream NotionNext & apply EdgeOne slim patch
+    name: Sync upstream NotionNext & preserve EdgeOne native integrations
     runs-on: ubuntu-latest
 
     steps:
@@ -41,21 +41,26 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Merge upstream, slim for EdgeOne, verify & push
+      - name: Merge upstream, preserve EdgeOne modules, verify & push
         if: steps.check.outputs.has_updates == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Backup fork-specific files before merging
+          # Backup EdgeOne-native files before merging
           mkdir -p /tmp/fork-keep
           cp -a .github /tmp/fork-keep/.github
+          cp -a lib/edgeone /tmp/fork-keep/edgeone
+          cp -a lib/cache/edgeone_blob_cache.js /tmp/fork-keep/edgeone_blob_cache.js
+          cp -a lib/plugins/aiSummary.js /tmp/fork-keep/aiSummary.js
           cp -a pages/api/ai-chat.ts /tmp/fork-keep/ai-chat.ts
+          cp -a pages/api/notion-image /tmp/fork-keep/notion-image
+          cp -a pages/api/v2 /tmp/fork-keep/v2
           cp -a scripts/edgeone-slim.mjs /tmp/fork-keep/edgeone-slim.mjs
 
-          # Start merge (keep merge parent history so next run knows upstream is merged)
-          git merge upstream/main --no-commit --no-ff -X theirs || true
+          # Merge upstream (3-way merge preserves our non-conflicting EdgeOne hooks; -X ours resolves overlapping hunks in favor of EdgeOne hooks)
+          git merge upstream/main --no-commit --no-ff -X ours || true
 
           # Clear any modify/delete unmerged index entries safely
           while IFS= read -r f; do
@@ -68,17 +73,22 @@ jobs:
             fi
           done < <(git diff --name-only --diff-filter=U)
 
-          # Always take upstream's latest base package.json & next.config.js before slimming
-          git checkout upstream/main -- package.json next.config.js .gitignore || true
+          # Take upstream's latest package.json so newly added upstream runtime dependencies are picked up
+          git checkout upstream/main -- package.json || true
 
-          # Restore fork-specific files & workflows (.github unchanged so GITHUB_TOKEN can push)
-          rm -rf .github
+          # Restore EdgeOne-native modules & workflows (.github unchanged so GITHUB_TOKEN can push)
+          rm -rf .github lib/edgeone pages/api/notion-image pages/api/v2
           cp -a /tmp/fork-keep/.github .github
+          cp -a /tmp/fork-keep/edgeone lib/edgeone
+          cp -a /tmp/fork-keep/edgeone_blob_cache.js lib/cache/edgeone_blob_cache.js
+          cp -a /tmp/fork-keep/aiSummary.js lib/plugins/aiSummary.js
           mkdir -p pages/api scripts
           cp -a /tmp/fork-keep/ai-chat.ts pages/api/ai-chat.ts
+          cp -a /tmp/fork-keep/notion-image pages/api/notion-image
+          cp -a /tmp/fork-keep/v2 pages/api/v2
           cp -a /tmp/fork-keep/edgeone-slim.mjs scripts/edgeone-slim.mjs
 
-          # Apply EdgeOne slimming rules
+          # Apply EdgeOne slimming & SDK enforcement rules
           node scripts/edgeone-slim.mjs
 
           # Regenerate lockfile and run TypeScript check as safety gate
