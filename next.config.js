@@ -361,6 +361,24 @@ const nextConfig = {
           ]
         },
         {
+          source: '/images/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=86400'
+            }
+          ]
+        },
+        {
+          source: '/js/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400'
+            }
+          ]
+        },
+        {
           source: '/:path*{/}?',
           headers: [
             // 为了博客兼容性，不做过多安全限制
