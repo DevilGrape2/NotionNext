@@ -7,23 +7,24 @@ import { BlogPostCardInfo } from './BlogPostCardInfo'
 /**
  * Butterfly 经典文章卡片 (recent-post-item: 44% 封面 + 56% 信息区，奇偶行左右交错)
  */
-const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
+const BlogPostCard = ({ index = 0, post, showSummary, siteInfo }) => {
   const showPreview =
-    siteConfig('HEXO_POST_LIST_PREVIEW', false, CONFIG) && post.blockMap
+    siteConfig('BUTTERFLY_POST_LIST_PREVIEW', false, CONFIG) && post.blockMap
 
   const coverUrl =
     post?.pageCoverThumbnail ||
-    (siteConfig('HEXO_POST_LIST_COVER_DEFAULT', true, CONFIG)
+    (siteConfig('BUTTERFLY_POST_LIST_COVER_DEFAULT', true, CONFIG)
       ? siteInfo?.pageCover
       : null)
 
   const showPageCover =
-    siteConfig('HEXO_POST_LIST_COVER', true, CONFIG) &&
+    siteConfig('BUTTERFLY_POST_LIST_COVER', true, CONFIG) &&
     Boolean(coverUrl) &&
     !showPreview
 
   const isReversed =
-    siteConfig('HEXO_POST_LIST_IMG_CROSSOVER', true, CONFIG) && index % 2 === 1
+    siteConfig('BUTTERFLY_POST_LIST_IMG_CROSSOVER', true, CONFIG) &&
+    index % 2 === 1
 
   return (
     <div

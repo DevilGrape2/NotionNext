@@ -8,7 +8,7 @@ import CONFIG from '../config'
  * @constructor
  */
 const ButtonJumpToComment = ({ post }) => {
-  if (post?.comment === 'Hide' || !hasEnabledComments(siteConfig) || !siteConfig('HEXO_WIDGET_TO_COMMENT', null, CONFIG)) {
+  if (post?.comment === 'Hide' || !hasEnabledComments(siteConfig) || !siteConfig('BUTTERFLY_WIDGET_TO_COMMENT', true, CONFIG)) {
     return <></>
   }
 

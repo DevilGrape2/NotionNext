@@ -13,21 +13,21 @@ export const MenuListTop = props => {
       icon: 'fa-solid fa-house',
       name: locale.NAV.INDEX,
       href: '/',
-      show: siteConfig('HEXO_MENU_INDEX', null, CONFIG)
+      show: siteConfig('BUTTERFLY_MENU_INDEX', true, CONFIG)
     },
     {
       id: 2,
       icon: 'fas fa-search',
       name: locale.NAV.SEARCH,
       href: '/search',
-      show: siteConfig('HEXO_MENU_SEARCH', null, CONFIG)
+      show: siteConfig('BUTTERFLY_MENU_SEARCH', true, CONFIG)
     },
     {
       id: 3,
       icon: 'fas fa-archive',
       name: locale.NAV.ARCHIVE,
       href: '/archive',
-      show: siteConfig('HEXO_MENU_ARCHIVE', null, CONFIG)
+      show: siteConfig('BUTTERFLY_MENU_ARCHIVE', true, CONFIG)
     }
     // { icon: 'fas fa-folder', name: locale.COMMON.CATEGORY, href: '/category', show: siteConfig('MENU_CATEGORY', null, CONFIG) },
     // { icon: 'fas fa-tag', name: locale.COMMON.TAGS, href: '/tag', show: siteConfig('MENU_TAG', null, CONFIG) }

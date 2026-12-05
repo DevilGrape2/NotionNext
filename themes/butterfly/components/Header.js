@@ -25,8 +25,8 @@ const Header = props => {
   const [inHero, setInHero] = useState(true)
   const [navVisible, setNavVisible] = useState(true)
 
-  const showSearchButton = siteConfig('HEXO_MENU_SEARCH', true, CONFIG)
-  const showRandomButton = siteConfig('HEXO_MENU_RANDOM', true, CONFIG)
+  const showSearchButton = siteConfig('BUTTERFLY_MENU_SEARCH', true, CONFIG)
+  const showRandomButton = siteConfig('BUTTERFLY_MENU_RANDOM', true, CONFIG)
 
   const updateNavState = useCallback(
     throttle(() => {

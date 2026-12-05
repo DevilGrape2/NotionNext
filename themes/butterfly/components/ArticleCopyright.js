@@ -18,7 +18,7 @@ export default function ArticleCopyright({ post }) {
   const copyrightText = resolveArticleCopyrightText({
     post,
     locale,
-    mode: siteConfig('HEXO_ARTICLE_COPYRIGHT', null, CONFIG)
+    mode: siteConfig('BUTTERFLY_ARTICLE_COPYRIGHT', true, CONFIG)
   })
 
   if (!copyrightText) {
@@ -47,7 +47,7 @@ export default function ArticleCopyright({ post }) {
           <strong className='mr-2'>{locale.COMMON.COPYRIGHT}:</strong>
           {copyrightText}
         </li>
-        {siteConfig('HEXO_ARTICLE_NOT_BY_AI', false, CONFIG) && (
+        {siteConfig('BUTTERFLY_ARTICLE_NOT_BY_AI', false, CONFIG) && (
           <li>
             <NotByAI />
           </li>

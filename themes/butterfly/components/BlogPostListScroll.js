@@ -16,7 +16,7 @@ import BlogPostListEmpty from './BlogPostListEmpty'
 const BlogPostListScroll = ({
   posts = [],
   currentSearch,
-  showSummary = siteConfig('HEXO_POST_LIST_SUMMARY', null, CONFIG),
+  showSummary = siteConfig('BUTTERFLY_POST_LIST_SUMMARY', true, CONFIG),
   siteInfo
 }) => {
   const { NOTION_CONFIG } = useGlobal()
@@ -68,9 +68,10 @@ const BlogPostListScroll = ({
       <div id='container' ref={targetRef} className='w-full'>
         {/* 文章列表 */}
         <div className='space-y-6 px-2'>
-          {postsToShow.map(post => (
+          {postsToShow.map((post, index) => (
             <BlogPostCard
               key={post.id}
+              index={index}
               post={post}
               showSummary={showSummary}
               siteInfo={siteInfo}

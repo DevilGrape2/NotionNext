@@ -56,7 +56,7 @@ export default function SideRight(props) {
           </Card>
         )}
 
-        {siteConfig('HEXO_WIDGET_LATEST_POSTS', true, CONFIG) &&
+        {siteConfig('BUTTERFLY_WIDGET_LATEST_POSTS', true, CONFIG) &&
           latestPosts?.length > 0 && (
             <Card>
               <LatestPostsGroup {...props} />
@@ -86,7 +86,7 @@ export default function SideRight(props) {
           </Card>
         )}
 
-        {siteConfig('HEXO_WIDGET_ANALYTICS', true, CONFIG) && (
+        {siteConfig('BUTTERFLY_WIDGET_ANALYTICS', true, CONFIG) && (
           <AnalyticsCard {...props} />
         )}
 

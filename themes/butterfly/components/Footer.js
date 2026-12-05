@@ -14,8 +14,10 @@ const Footer = ({ title, siteInfo }) => {
       ? `${since} - ${currentYear}`
       : `${currentYear}`
 
+  const footerCoverUrl =
+    siteConfig('BUTTERFLY_HOME_BANNER_IMAGE', '', CONFIG) || siteInfo?.pageCover
   const useCoverFooter =
-    siteConfig('BUTTERFLY_FOOTER_COVER', true, CONFIG) && siteInfo?.pageCover
+    siteConfig('BUTTERFLY_FOOTER_COVER', true, CONFIG) && Boolean(footerCoverUrl)
 
   return (
     <footer
@@ -23,7 +25,7 @@ const Footer = ({ title, siteInfo }) => {
       style={
         useCoverFooter
           ? {
-              backgroundImage: `url(${siteInfo.pageCover})`,
+              backgroundImage: `url(${footerCoverUrl})`,
               backgroundPosition: 'bottom center',
               backgroundSize: 'cover'
             }

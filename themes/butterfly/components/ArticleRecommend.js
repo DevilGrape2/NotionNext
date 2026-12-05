@@ -13,7 +13,7 @@ export default function ArticleRecommend({ recommendPosts, siteInfo }) {
   const { locale } = useGlobal()
 
   if (
-    !siteConfig('HEXO_ARTICLE_RECOMMEND', null, CONFIG) ||
+    !siteConfig('BUTTERFLY_ARTICLE_RECOMMEND', true, CONFIG) ||
     !recommendPosts ||
     recommendPosts.length === 0
   ) {

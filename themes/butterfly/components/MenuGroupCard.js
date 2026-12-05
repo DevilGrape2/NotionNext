@@ -17,19 +17,19 @@ const MenuGroupCard = props => {
       name: locale.COMMON.ARTICLE,
       href: '/archive',
       slot: archiveSlot,
-      show: siteConfig('HEXO_MENU_ARCHIVE', null, CONFIG)
+      show: siteConfig('BUTTERFLY_MENU_ARCHIVE', true, CONFIG)
     },
     {
       name: locale.COMMON.CATEGORY,
       href: '/category',
       slot: categorySlot,
-      show: siteConfig('HEXO_MENU_CATEGORY', null, CONFIG)
+      show: siteConfig('BUTTERFLY_MENU_CATEGORY', true, CONFIG)
     },
     {
       name: locale.COMMON.TAGS,
       href: '/tag',
       slot: tagSlot,
-      show: siteConfig('HEXO_MENU_TAG', null, CONFIG)
+      show: siteConfig('BUTTERFLY_MENU_TAG', true, CONFIG)
     }
   ]
 

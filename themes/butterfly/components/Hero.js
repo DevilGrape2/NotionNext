@@ -1,5 +1,6 @@
 import LazyImage from '@/components/LazyImage'
 import { siteConfig } from '@/lib/config'
+import { useGlobal } from '@/lib/global'
 import { loadExternalResource } from '@/lib/utils'
 import { useEffect } from 'react'
 import CONFIG from '../config'
@@ -20,11 +21,27 @@ const Hero = props => {
     window.scrollTo({ top: y, behavior: 'smooth' })
   }
 
-  const GREETING_WORDS = siteConfig('GREETING_WORDS')
+  const { NOTION_CONFIG } = useGlobal()
+  const rawGreetings =
+    NOTION_CONFIG?.BUTTERFLY_HOME_BANNER_GREETINGS ??
+    NOTION_CONFIG?.GREETING_WORDS ??
+    siteConfig('BUTTERFLY_HOME_BANNER_GREETINGS', null, CONFIG) ??
+    siteConfig('GREETING_WORDS')
+  const greetingList = Array.isArray(rawGreetings)
+    ? rawGreetings.map(s => String(s).trim()).filter(Boolean)
+    : rawGreetings
+      ? String(rawGreetings)
+          .split(/[,，]/)
+          .map(s => s.trim())
+          .filter(Boolean)
+      : []
+  const greetingKey = greetingList.join('|')
   const GREETING_WORDS_TYPE_SPEED =
     Number(siteConfig('GREETING_WORDS_TYPE_SPEED')) || 150
   const GREETING_WORDS_BACK_SPEED =
     Number(siteConfig('GREETING_WORDS_BACK_SPEED')) || 80
+  const bannerCover =
+    siteConfig('BUTTERFLY_HOME_BANNER_IMAGE', '', CONFIG) || siteInfo?.pageCover
 
   useEffect(() => {
     let disposed = false
@@ -37,12 +54,12 @@ const Hero = props => {
     }
     updateHeaderHeight()
 
-    if (document.getElementById('typed') && GREETING_WORDS) {
+    if (document.getElementById('typed') && greetingList.length > 0) {
       loadExternalResource('/js/typed.min.js', 'js')
         .then(() => {
           if (!disposed && window.Typed) {
             typedInstance = new window.Typed('#typed', {
-              strings: String(GREETING_WORDS).split(','),
+              strings: greetingList,
               typeSpeed: GREETING_WORDS_TYPE_SPEED,
               backSpeed: GREETING_WORDS_BACK_SPEED,
               backDelay: 1200,
@@ -61,22 +78,22 @@ const Hero = props => {
       typedInstance?.destroy()
       window.removeEventListener('resize', updateHeaderHeight)
     }
-  }, [GREETING_WORDS, GREETING_WORDS_TYPE_SPEED, GREETING_WORDS_BACK_SPEED])
+  }, [greetingKey, GREETING_WORDS_TYPE_SPEED, GREETING_WORDS_BACK_SPEED])
 
   return (
     <header
       id='header'
       className='w-full h-screen relative overflow-hidden bg-[#1b2430] select-none'>
-      {siteInfo?.pageCover && (
+      {bannerCover && (
         <LazyImage
           priority
           id='header-cover'
           alt={siteInfo?.title}
-          src={siteInfo?.pageCover}
+          src={bannerCover}
           width={1920}
           height={1080}
           className={`w-full h-screen object-cover object-center ${
-            siteConfig('HEXO_HOME_NAV_BACKGROUND_IMG_FIXED', false, CONFIG)
+            siteConfig('BUTTERFLY_HOME_NAV_BACKGROUND_IMG_FIXED', false, CONFIG)
               ? 'fixed'
               : ''
           }`}
@@ -101,7 +118,7 @@ const Hero = props => {
           <SocialButton />
         </div>
 
-        {siteConfig('HEXO_HOME_NAV_BUTTONS', false, CONFIG) && (
+        {siteConfig('BUTTERFLY_HOME_NAV_BUTTONS', false, CONFIG) && (
           <div className='mt-6'>
             <NavButtonGroup {...props} />
           </div>

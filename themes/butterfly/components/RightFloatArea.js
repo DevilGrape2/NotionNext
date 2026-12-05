@@ -1,5 +1,7 @@
+import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { useCallback, useEffect, useState } from 'react'
+import CONFIG from '../config'
 
 /**
  * Butterfly 右下角 #rightside 悬浮方形按钮组
@@ -11,10 +13,15 @@ export default function RightFloatArea({
   onToggleAside,
   onOpenMobileToc
 }) {
-  const { isDarkMode, updateDarkMode } = useGlobal()
+  const { toggleDarkMode } = useGlobal()
   const [visible, setVisible] = useState(false)
   const [percent, setPercent] = useState(0)
   const [hoverTop, setHoverTop] = useState(false)
+
+  const showDarkMode = siteConfig('BUTTERFLY_WIDGET_DARK_MODE', true, CONFIG)
+  const showToc = siteConfig('BUTTERFLY_WIDGET_TOC', true, CONFIG)
+  const showToComment = siteConfig('BUTTERFLY_WIDGET_TO_COMMENT', true, CONFIG)
+  const showToTop = siteConfig('BUTTERFLY_WIDGET_TO_TOP', true, CONFIG)
 
   const handleScroll = useCallback(() => {
     const doc = document.documentElement
@@ -50,13 +57,15 @@ export default function RightFloatArea({
           : 'opacity-0 translate-x-10 pointer-events-none'
       }`}>
       {/* 深浅色切换 */}
-      <button
-        type='button'
-        title='浅色和深色模式转换'
-        onClick={() => updateDarkMode(!isDarkMode)}
-        className='bf-rightside-btn'>
-        <i className='fas fa-adjust' />
-      </button>
+      {showDarkMode && (
+        <button
+          type='button'
+          title='浅色和深色模式转换'
+          onClick={toggleDarkMode}
+          className='bf-rightside-btn'>
+          <i className='fas fa-adjust' />
+        </button>
+      )}
 
       {/* 单栏和双栏切换（桌面端显示） */}
       {onToggleAside && (
@@ -70,7 +79,7 @@ export default function RightFloatArea({
       )}
 
       {/* 移动端文章目录按钮 */}
-      {post?.toc?.length > 0 && onOpenMobileToc && (
+      {showToc && post?.toc?.length > 0 && onOpenMobileToc && (
         <button
           type='button'
           title='阅读目录'
@@ -81,7 +90,7 @@ export default function RightFloatArea({
       )}
 
       {/* 直达评论 */}
-      {post && (
+      {showToComment && post && (
         <button
           type='button'
           title='直达评论'
@@ -92,19 +101,21 @@ export default function RightFloatArea({
       )}
 
       {/* 回到顶部（默认显示百分比，悬停切换向上箭头） */}
-      <button
-        type='button'
-        title='回到顶部'
-        onMouseEnter={() => setHoverTop(true)}
-        onMouseLeave={() => setHoverTop(false)}
-        onClick={scrollToTop}
-        className='bf-rightside-btn text-xs font-semibold'>
-        {hoverTop || percent >= 99 ? (
-          <i className='fas fa-arrow-up text-sm' />
-        ) : (
-          <span>{percent}</span>
-        )}
-      </button>
+      {showToTop && (
+        <button
+          type='button'
+          title='回到顶部'
+          onMouseEnter={() => setHoverTop(true)}
+          onMouseLeave={() => setHoverTop(false)}
+          onClick={scrollToTop}
+          className='bf-rightside-btn text-xs font-semibold'>
+          {hoverTop || percent >= 99 ? (
+            <i className='fas fa-arrow-up text-sm' />
+          ) : (
+            <span>{percent}</span>
+          )}
+        </button>
+      )}
     </div>
   )
 }

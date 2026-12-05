@@ -18,9 +18,20 @@ export const THEME_SWITCH_MANIFEST = {
     coverWebp: '',
     settings: [
       { key: 'BUTTERFLY_HOME_BANNER_ENABLE', label: '首屏全屏大图 Banner', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_HOME_BANNER_IMAGE', label: '自定义头图/页脚封面 URL（留空取数据库封面）', type: 'text', defaultValue: '' },
+      { key: 'BUTTERFLY_HOME_BANNER_GREETINGS', label: '首屏打字机标语（逗号分隔）', type: 'text', defaultValue: '欢迎来到我的博客 🦋,记录技术与生活点滴,Stay Hungry, Stay Foolish' },
+      { key: 'BUTTERFLY_POST_LIST_IMG_CROSSOVER', label: '文章卡片封面奇偶左右交错', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_POST_LIST_COVER', label: '文章卡片显示封面图', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_POST_LIST_SUMMARY', label: '文章卡片显示摘要', type: 'boolean', defaultValue: true },
       { key: 'BUTTERFLY_FOLLOW_ME_ENABLE', label: '作者卡 Follow Me 按钮', type: 'boolean', defaultValue: true },
       { key: 'BUTTERFLY_FOLLOW_ME_TEXT', label: 'Follow Me 按钮文字', type: 'text', defaultValue: 'Follow Me' },
+      { key: 'BUTTERFLY_FOLLOW_ME_URL', label: 'Follow Me 按钮链接', type: 'text', defaultValue: '' },
+      { key: 'BUTTERFLY_WIDGET_LATEST_POSTS', label: '侧边栏最新文章卡', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_WIDGET_ANALYTICS', label: '侧边栏网站资讯统计卡', type: 'boolean', defaultValue: true },
       { key: 'BUTTERFLY_AI_SUMMARY_ENABLE', label: '文章顶部 AI 自动摘要', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_ARTICLE_COPYRIGHT', label: '文章底部版权声明', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_ARTICLE_RECOMMEND', label: '文章底部相关推荐', type: 'boolean', defaultValue: true },
+      { key: 'BUTTERFLY_MENU_RANDOM', label: '顶部随机文章漫游按钮', type: 'boolean', defaultValue: true },
       { key: 'BUTTERFLY_FOOTER_COVER', label: '页脚复用头图背景', type: 'boolean', defaultValue: true }
     ],
     palette: [

@@ -9,7 +9,7 @@ import CONFIG from '../config'
 export default function ButtonDarkModeFloat() {
   const { isDarkMode, updateDarkMode } = useGlobal()
 
-  if (!siteConfig('HEXO_WIDGET_DARK_MODE', null, CONFIG)) {
+  if (!siteConfig('BUTTERFLY_WIDGET_DARK_MODE', true, CONFIG)) {
     return <></>
   }
 

@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/config'
  * @returns
  */
 export default function ArticleAdjacent ({ prev, next }) {
-  if (!prev || !next || !siteConfig('HEXO_ARTICLE_ADJACENT', null, CONFIG)) {
+  if (!prev || !next || !siteConfig('BUTTERFLY_ARTICLE_ADJACENT', true, CONFIG)) {
     return <></>
   }
   return (

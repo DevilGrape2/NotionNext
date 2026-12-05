@@ -51,11 +51,11 @@ const LayoutBase = props => {
   const router = useRouter()
   const [hideAside, setHideAside] = useState(false)
 
-  const showRandomButton = siteConfig('HEXO_MENU_RANDOM', true, CONFIG)
+  const showRandomButton = siteConfig('BUTTERFLY_MENU_RANDOM', true, CONFIG)
   const bannerEnable = siteConfig('BUTTERFLY_HOME_BANNER_ENABLE', true, CONFIG)
   const isArticleSlugPage = router.pathname === '/[prefix]/[slug]'
   const showArticleSwitchPlaceholder =
-    siteConfig('HEXO_ARTICLE_ROUTE_LOADING', true, CONFIG) &&
+    siteConfig('BUTTERFLY_ARTICLE_ROUTE_LOADING', true, CONFIG) &&
     isArticleSlugPage &&
     onLoading
 

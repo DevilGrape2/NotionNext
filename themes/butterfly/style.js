@@ -1,11 +1,14 @@
 /* eslint-disable react/no-unknown-property */
 import { siteConfig } from '@/lib/config'
+import { useGlobal } from '@/lib/global'
 import CONFIG from './config'
 
 /**
  * Butterfly 主题专属全局样式（复刻 jerryc127/hexo-theme-butterfly 设计规范）
+ * 订阅 GlobalContext，确保 Notion 配置中心或在线主题切换器修改配置时实时重算 CSS 变量
  */
 const Style = () => {
+  useGlobal()
   const primary = siteConfig('BUTTERFLY_COLOR_PRIMARY', '#49B1F5', CONFIG)
   const primaryDark = siteConfig('BUTTERFLY_COLOR_PRIMARY_DARK', primary, CONFIG)
   const tocColor = siteConfig('BUTTERFLY_COLOR_TOC', '#00c4b6', CONFIG)
