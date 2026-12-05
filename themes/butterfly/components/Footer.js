@@ -127,13 +127,6 @@ const Footer = ({ title, siteInfo }) => {
             )}
           </div>
         )}
-
-        {title && (
-          <div className='text-xs text-white/75'>
-            {title}
-            {siteConfig('BIO') ? ` · ${siteConfig('BIO')}` : ''}
-          </div>
-        )}
       </div>
     </footer>
   )
