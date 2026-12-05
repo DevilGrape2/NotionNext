@@ -54,6 +54,7 @@ const LatestPostsGroup = ({ latestPosts, allNavPages, posts, siteInfo }) => {
                     alt={post?.title || 'thumbnail'}
                     src={headerImage}
                     loading='lazy'
+                    fetchPriority='low'
                     decoding='async'
                     referrerPolicy='no-referrer'
                     onError={e => {

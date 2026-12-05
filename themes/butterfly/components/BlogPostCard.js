@@ -40,6 +40,7 @@ const BlogPostCard = ({ index = 0, post, showSummary, siteInfo }) => {
               alt={post?.title || 'cover'}
               src={coverUrl}
               loading={index < 2 ? 'eager' : 'lazy'}
+              fetchPriority={index === 0 ? 'high' : 'low'}
               decoding='async'
               referrerPolicy='no-referrer'
               onError={e => {
