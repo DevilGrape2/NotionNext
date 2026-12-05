@@ -404,6 +404,9 @@ const nextConfig = {
       ]
     },
   webpack: (config, { dev, isServer }) => {
+    if (!dev) {
+      config.cache = false
+    }
     config.ignoreWarnings = [
       ...(config.ignoreWarnings || []),
       {

@@ -59,8 +59,8 @@ output/
 /public/rss/*
 /sitemap.xml
 
-# yarn
-package-lock.json
+# lockfiles & edgeone
+.edgeone/
 # yarn.lock
 
 .notion-api-lock
