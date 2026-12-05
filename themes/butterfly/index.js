@@ -23,8 +23,10 @@ import Card from './components/Card'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import LocalSearchModal from './components/LocalSearchModal'
 import PostHero from './components/PostHero'
 import RightFloatArea from './components/RightFloatArea'
+import RouteProgressBar from './components/RouteProgressBar'
 import SearchNav from './components/SearchNav'
 import SideRight from './components/SideRight'
 import SlotBar from './components/SlotBar'
@@ -68,15 +70,17 @@ const LayoutBase = props => {
   const drawerRight = useRef(null)
   const tocRef = isBrowser ? document.getElementById('article-wrapper') : null
   const searchModal = useRef(null)
+  const localSearchModal = useRef(null)
   const isSingleColumn = fullWidth || hideAside
 
   return (
     <ThemeGlobalButterfly.Provider
-      value={{ searchModal, hideAside, setHideAside }}>
+      value={{ searchModal, localSearchModal, hideAside, setHideAside }}>
       <div
         id='theme-butterfly'
         className={`${siteConfig('FONT_STYLE')} min-h-screen flex flex-col scroll-smooth`}>
         <Style />
+        <RouteProgressBar />
 
         {/* Butterfly 顶部毛玻璃导航栏 */}
         <Header {...props} />
@@ -149,8 +153,9 @@ const LayoutBase = props => {
           {...props}
         />
 
-        {/* 搜索模态框 */}
+        {/* 搜索模态框（Algolia + 原生本地即时搜索） */}
         <AlgoliaSearchModal cRef={searchModal} {...props} />
+        <LocalSearchModal cRef={localSearchModal} {...props} />
 
         {/* Butterfly 经典页脚 */}
         <Footer title={siteConfig('TITLE')} siteInfo={siteInfo} />
