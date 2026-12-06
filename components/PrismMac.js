@@ -11,6 +11,7 @@ import 'prismjs/plugins/line-numbers/prism-line-numbers.css'
 
 // mermaid图
 import { loadExternalResource } from '@/lib/utils'
+import { detectIsMainlandChina, resolveCdnUrlSync } from '@/lib/utils/cdnRouter'
 import { usePathname } from 'next/navigation'
 import { useGlobal } from '@/lib/global'
 import { siteConfig } from '@/lib/config'
@@ -75,7 +76,9 @@ const PrismMac = () => {
           window.Prism = Prism
         }
         if (window?.Prism?.plugins?.autoloader) {
-          window.Prism.plugins.autoloader.languages_path = prismjsPath
+          detectIsMainlandChina()
+          window.Prism.plugins.autoloader.languages_path =
+            resolveCdnUrlSync(prismjsPath)
         }
 
         const dispose = renderPrismMac(codeLineNumbers, codeMacBar)

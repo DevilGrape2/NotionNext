@@ -47,8 +47,8 @@ class MyDocument extends Document {
     return (
       <Html lang={BLOG.LANG}>
         <Head>
-          <link rel='preconnect' href='https://s4.zstatic.net' crossOrigin='anonymous' />
           <link rel='dns-prefetch' href='//s4.zstatic.net' />
+          <link rel='dns-prefetch' href='//cdn.jsdelivr.net' />
 
           {/* 预加载字体 */}
           {BLOG.FONT_AWESOME && (

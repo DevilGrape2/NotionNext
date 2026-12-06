@@ -35,7 +35,7 @@ const SEO = props => {
     const timeoutId = window.setTimeout(() => {
       // 使用WebFontLoader字体加载
       loadExternalResource(
-        'https://s4.zstatic.net/ajax/libs/webfont/1.6.28/webfontloader.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/webfont/1.6.28/webfontloader.js',
         'js'
       ).then(url => {
         const WebFont = window?.WebFont
